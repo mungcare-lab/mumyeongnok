@@ -1,0 +1,19 @@
+{
+  "name": "무명록 — 잊힌 이름을 잇는 기록",
+  "short_name": "무명록",
+  "description": "카드 수집형 턴제 전략 RPG · 세계관 「이음」 · 반딧불 도서관",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0b1a17",
+  "theme_color": "#0b1a17",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
