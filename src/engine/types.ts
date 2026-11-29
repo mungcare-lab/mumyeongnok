@@ -35,6 +35,10 @@ export interface Settings {
   skipSummonAnim: boolean;
   quality: 'high' | 'low';
   sound: boolean;
+  /** 연출 품질 — 파티클·마법진 밀도 조절 */
+  effects?: 'high' | 'normal' | 'low';
+  /** 화면 진동(모바일) */
+  vibration?: boolean;
 }
 
 export interface SaveData {
@@ -74,6 +78,8 @@ export interface SaveData {
     summons: number;
     fusions: number;
     genesisAttempts: number;
+    /** 유물 제작 횟수(3단계) */
+    crafts?: number;
   };
   daily: {
     lastSupply: string | null;
@@ -92,6 +98,8 @@ export interface SaveData {
   materialInventory: Record<string, number>;
   /** 유물 도감에 등록된 유물 id (최초 획득 기록) */
   relicCodex: string[];
+  /** 캐릭터별 6슬롯 장착 (charId → [6]) — 3단계에서 실제 사용 */
+  relicLoadouts: Record<string, (string | null)[]>;
 
   /* ── V6.3(필드 사냥·탐험·채집) 예약 구조 ────────────────────────
      3단계에서 필드 1지역·3사냥터를 붙일 때 사용한다.
@@ -104,6 +112,28 @@ export interface SaveData {
     /** 사냥터 id → 다음 출현 시각(ms) */
     spawnCooldowns: Record<string, number>;
   };
+
+  /* ── 3단계(V6.1~V6.3) 실제 플레이 상태 ─────────────────────────── */
+  /** 군단 편성 — 최대 5인(앞에서부터 전열 2·후열 3). 프로토타입 전투는 3대3 */
+  party: number[];
+  /** 전투 규모 — 3대3 프로토타입 / 5대5 확장 */
+  battleSize: 3 | 5;
+  /** 몬스터 도감 — 몬스터 id → 최초 조우·처치 수 */
+  monsterCodex: Record<string, { firstAt: number; kills: number }>;
+  /** 필드 진행 기록 */
+  fieldProgress: {
+    hunts: Record<string, number>;
+    eliteKills: number;
+    bossKills: number;
+    bossBestRounds: number | null;
+    lastBossAt: number | null;
+    chestsOpened: number;
+    gathers: Record<string, number>;
+    exploredClaimed: string[];
+    hiddenFound: boolean;
+  };
+  /** 전투 기록 */
+  battleStats: { battles: number; wins: number; defeats: number };
 }
 
 export const SCHEMA_VERSION = 6;
@@ -118,4 +148,9 @@ export type ScreenId =
   | 'genesis'
   | 'awakening'
   | 'collection'
-  | 'settings';
+  | 'settings'
+  | 'field'
+  | 'party'
+  | 'workshop'
+  | 'relics'
+  | 'battle';

@@ -18,6 +18,8 @@ import {
   type Pick,
 } from '../engine/game';
 import { CardArt } from '../components/CardArt';
+import { MagicCircle, ParticleField, RiftFX, type FXQuality } from '../components/RitualFX';
+import { playFusionCharge, playFusionResult, playGenesisSequence, vibrate } from '../effects/audio';
 
 interface Outcome {
   kind: 'promotion' | 'genesis';
@@ -26,6 +28,8 @@ interface Outcome {
   resultCharId: number | null;
   returned: number[];
   destroyed: number[];
+  materials: number[];
+  grade: Grade;
 }
 
 export function FusionScreen({ genesis: isGenesis = false }: { genesis?: boolean }) {
@@ -41,7 +45,11 @@ export function FusionScreen({ genesis: isGenesis = false }: { genesis?: boolean
   const [checked, setChecked] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [stage, setStage] = useState(0);
+  const [fxStage, setFxStage] = useState(0);
   const timers = useRef<number[]>([]);
+  const fxQuality: FXQuality = state.settings.effects ?? (state.settings.quality === 'low' ? 'low' : 'high');
+  const soundOn = !!state.settings.sound;
+  const vibrationOn = state.settings.vibration !== false;
 
   const pool = gradeDupes(state, grade);
   const pickedTotal = picks.reduce((a, b) => a + b.count, 0);
@@ -96,16 +104,21 @@ export function FusionScreen({ genesis: isGenesis = false }: { genesis?: boolean
         return;
       }
       set(r.state);
-      setOutcome({ kind: 'genesis', success: r.data.success, guaranteed: r.data.guaranteed, resultCharId: r.data.success ? GENESIS.targetId : null, returned: r.data.returned, destroyed: r.data.destroyed });
+      setOutcome({ kind: 'genesis', success: r.data.success, guaranteed: r.data.guaranteed, resultCharId: r.data.success ? GENESIS.targetId : null, returned: r.data.returned, destroyed: r.data.destroyed, materials: picks.flatMap((p) => Array(p.count).fill(p.charId)), grade: 'LR' });
       setConfirmOpen(false);
       setChecked(false);
       setPicks(autoPick(r.state, 'UR', GENESIS.materials));
-      if (r.data.success) {
-        setStage(1);
-        const t1 = window.setTimeout(() => setStage(2), 700);
-        const t2 = window.setTimeout(() => setStage(3), 1600);
-        timers.current = [t1, t2];
-      }
+      setStage(0);
+      timers.current.forEach((t) => window.clearTimeout(t));
+      timers.current = [];
+      playGenesisSequence(r.data.success, r.data.guaranteed, soundOn);
+      if (r.data.success && r.data.guaranteed) vibrate(vibrationOn, [40, 60, 40, 60, 120]);
+      // 결과는 이미 저장됨 — 연출은 확정된 결과를 재생만 한다.
+      const seq = r.data.success ? [900, 1900, 3400, 4800, 6400, 7800] : [900, 1900, 3200, 4400];
+      seq.forEach((ms, i) => {
+        const t = window.setTimeout(() => setStage(i + 1), ms);
+        timers.current.push(t);
+      });
     } else {
       const r = fuse(state, fromGrade, picks, rng);
       if (!r.ok) {
@@ -113,9 +126,24 @@ export function FusionScreen({ genesis: isGenesis = false }: { genesis?: boolean
         return;
       }
       set(r.state);
-      setOutcome({ kind: 'promotion', success: r.data.success, guaranteed: false, resultCharId: r.data.resultCharId, returned: r.data.returned, destroyed: r.data.destroyed });
+      setOutcome({ kind: 'promotion', success: r.data.success, guaranteed: false, resultCharId: r.data.resultCharId, returned: r.data.returned, destroyed: r.data.destroyed, materials: picks.flatMap((p) => Array(p.count).fill(p.charId)), grade: fromGrade });
       setConfirmOpen(false);
       setPicks(autoPick(r.state, fromGrade, need));
+      setFxStage(0);
+      timers.current.forEach((t) => window.clearTimeout(t));
+      timers.current = [];
+      playFusionCharge(fromGrade, soundOn);
+      const total = r.data.success ? (fromGrade === 'UR' ? 6200 : fromGrade === 'SSR' ? 4200 : 2700) : 1600;
+      const marks = r.data.success ? [0.34, 0.64, 0.86] : [0.35, 0.72];
+      marks.forEach((m, i) => {
+        const t = window.setTimeout(() => setFxStage(i + 1), Math.round(total * m));
+        timers.current.push(t);
+      });
+      const soundTimer = window.setTimeout(() => {
+        playFusionResult(fromGrade, r.data.success, soundOn);
+        if (r.data.success && fromGrade === 'UR') vibrate(vibrationOn, [30, 40, 60]);
+      }, Math.round(total * (r.data.success ? 0.82 : 0.6)));
+      timers.current.push(soundTimer);
     }
   };
 
@@ -254,47 +282,82 @@ export function FusionScreen({ genesis: isGenesis = false }: { genesis?: boolean
           </div>
         )}
 
-        {outcome && (
-          <div className="overlay gradient">
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, width: 1500 }}>
-              <div className={`genesis-stage ${outcome.success ? `stage${stage}` : ''}`} style={{ width: 900 }}>
-                <div className="ring" />
-                {outcome.success && stage >= 2 && (
-                  <div className="card" style={{ width: 150, border: '1px solid rgba(255,236,196,.8)', animation: 'reveal .6s ease both' }}>
-                    <CardArt ch={CHARACTER_BY_ID[GENESIS.targetId]} />
-                    <div className="card-shade" />
-                    <div className="card-info"><div className="card-name" style={{ fontSize: 16 }}>아르케온</div></div>
+        {outcome && (() => {
+          const finalStage = outcome.success ? 6 : 4;
+          const got = CHARACTER_BY_ID[GENESIS.targetId];
+          const matChars = outcome.materials.slice(0, 4).map((id) => CHARACTER_BY_ID[id]).filter(Boolean);
+          const skip = () => {
+            timers.current.forEach((t) => window.clearTimeout(t));
+            timers.current = [];
+            setStage(finalStage);
+            playGenesisSequence(outcome.success, outcome.guaranteed, soundOn);
+          };
+          return (
+            <div className="overlay gradient">
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(6px,1.4vh,18px)', width: 'min(1500px, 94dvw)' }}>
+                <div
+                  className={`ritual-stage ${outcome.success && stage >= 5 ? 'shake' : ''} ${outcome.success ? 'flash' : ''} ${stage < 1 ? 'dark' : ''}`}
+                  style={{ width: '100%', minHeight: 'clamp(130px,40vh,380px)', border: '1px solid rgba(217,185,106,.25)' }}
+                  data-testid="genesis-fx"
+                >
+                  <ParticleField color={outcome.guaranteed ? '#f0cf7d' : '#d8cfe6'} quality={fxQuality} active={stage >= 2 && stage < 6} seed={outcome.resultCharId ?? 50} />
+                  {stage >= 1 && stage < 2 && (
+                    <div className="lift-cards">
+                      {matChars.map((c, i) => (
+                        <div className="lift-card" key={i}>
+                          <CardArt ch={c} />
+                          <div className="card-shade" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {stage >= 2 && stage < 4 && <MagicCircle grade="LR" state={stage >= 3 ? 'burst' : 'charging'} guaranteed={outcome.guaranteed} size={230} />}
+                  {stage >= 4 && <RiftFX color={outcome.success ? '#d8cfe6' : '#8a7f9a'} open={outcome.success} />}
+                  {stage >= 4 && !outcome.success && <MagicCircle grade="LR" state="cracked" size={210} />}
+                  {stage >= 4 && outcome.success && (
+                    <div className="card result-card" style={{ width: 'clamp(110px,26vh,260px)', borderColor: '#d8cfe6aa', filter: stage < 6 ? 'brightness(0) saturate(0)' : 'none', transition: 'filter .9s ease' }}>
+                      <div className="card-art"><CardArt ch={got} /></div>
+                      <div className="card-shade" />
+                      <div className="card-badge" style={{ color: '#b9b3c9' }}>LR · 태초</div>
+                      <div className="card-info"><div className="card-name">{got.name}</div><div className="card-meta">공허 · 존재 이전의 빈자리</div></div>
+                    </div>
+                  )}
+                  {outcome.guaranteed && <span className="tag gold" style={{ position: 'absolute', top: 6, left: 6 }}>천장 확정</span>}
+                  <div className="ritual-title" style={{ position: 'absolute', bottom: 6, left: 8, right: 8 }}>
+                    {!outcome.success
+                      ? (stage < 4 ? '봉합이 흔들린다…' : '기억이 흩어졌다')
+                      : stage < 1 ? '암전 — 신격의 기억을 제단에 올린다'
+                        : stage < 2 ? '신격 4장이 떠오른다'
+                          : stage < 3 ? '고대 봉합 마법진 전개'
+                            : stage < 4 ? '에너지가 하나로 결합한다'
+                              : stage < 6 ? '차원의 균열이 열린다'
+                                : '태초 · 아르케온이 기록되었다'}
                   </div>
-                )}
-                {!outcome.success && <div style={{ fontFamily: 'var(--serif)', fontSize: 30, color: 'var(--paper)' }}>기억이 흩어졌다</div>}
-              </div>
-              <div style={{ fontFamily: 'var(--serif)', fontSize: 40, color: outcome.success ? 'var(--gold-strong)' : 'var(--paper)' }}>
-                {outcome.success ? (stage >= 3 ? '태초 · 아르케온이 기록되었다' : stage >= 2 ? '홀로그램이 열린다' : '제단이 점화된다') : '봉합 실패'}
-              </div>
-              {!outcome.success && (
-                <div className="small muted">
-                  4장 중 2장이 반환되었습니다 · 천장 {state.pity.genesisFailStreak}/15 · 확정까지 {genesisRemaining(state)}회
+                  {stage < finalStage && <button className="btn tiny-btn ghost fx-skip" onClick={skip} data-testid="genesis-skip">건너뛰기</button>}
                 </div>
-              )}
-              {outcome.success && <div className="small gold">{outcome.guaranteed ? '천장 확정 성공' : '10% 확률 성공'} · 천장이 초기화되었습니다</div>}
-              <div className="rowflex" style={{ gap: 14 }}>
-                <button className="btn primary" onClick={closeOutcome} data-testid="genesis-close">확인</button>
-                {outcome.success && (
-                  <button className="btn ghost" onClick={() => { closeOutcome(); go('detail', GENESIS.targetId); }}>아르케온 상세</button>
+                {stage >= finalStage && (
+                  <>
+                    {!outcome.success && (
+                      <div className="small muted" style={{ textAlign: 'center' }}>
+                        투입 4장 중 2장 반환 · 2장 소멸 · 천장 {state.pity.genesisFailStreak}/{GENESIS.pityThreshold} · 확정까지 {genesisRemaining(state)}회
+                      </div>
+                    )}
+                    {outcome.success && <div className="small gold">{outcome.guaranteed ? '천장 확정 성공' : '10% 확률 성공'} · 천장이 초기화되었습니다 · 도감 등록 완료</div>}
+                    <div className="rowflex" style={{ gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+                      {outcome.success && <span className="tag gold">아르케온 ×1 획득</span>}
+                      {outcome.returned.map((id, i) => <span className="tag" key={i}>반환 · {CHARACTER_BY_ID[id].name}</span>)}
+                      {outcome.destroyed.length > 0 && <span className="tag red">소멸 {outcome.destroyed.length}장</span>}
+                    </div>
+                    <div className="rowflex" style={{ gap: 8 }}>
+                      <button className="btn primary" onClick={closeOutcome} data-testid="genesis-close">확인</button>
+                      {outcome.success && <button className="btn ghost" onClick={() => { closeOutcome(); go('detail', GENESIS.targetId); }}>아르케온 상세</button>}
+                    </div>
+                  </>
                 )}
               </div>
-              {(outcome.returned.length > 0 || outcome.success) && (
-                <div className="rowflex" style={{ gap: 10 }}>
-                  {outcome.success && <span className="tag gold">아르케온 ×1 획득</span>}
-                  {outcome.returned.map((id, i) => (
-                    <span className="tag" key={i}>반환 · {CHARACTER_BY_ID[id].name}</span>
-                  ))}
-                  {outcome.destroyed.length > 0 && <span className="tag red">소멸 {outcome.destroyed.length}장</span>}
-                </div>
-              )}
             </div>
-          </div>
-        )}
+          );
+        })()}
       </div>
     );
   }
@@ -415,32 +478,54 @@ export function FusionScreen({ genesis: isGenesis = false }: { genesis?: boolean
         </div>
       )}
 
-      {outcome && (
-        <div className="overlay gradient">
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: 44, color: outcome.success ? 'var(--gold-strong)' : 'var(--paper)' }}>
-              {outcome.success ? `${fromGrade} → ${rule.to} 합성 성공` : '합성 실패'}
-            </div>
-            {outcome.success && outcome.resultCharId && (() => {
-              const got = CHARACTER_BY_ID[outcome.resultCharId];
-              return (
-                <div className="card" style={{ width: 260, borderColor: `${GRADE_META_BY[got.grade].color}aa` }}>
-                  <div className="card-art"><CardArt ch={got} /></div>
-                  <div className="card-shade" />
-                  <div className="card-badge" style={{ color: GRADE_META_BY[got.grade].color }}>{got.grade}</div>
-                  <div className="card-info"><div className="card-name">{got.name}</div><div className="card-meta">{got.attribute} · {got.role}</div></div>
+      {outcome && (() => {
+        const finalStage = outcome.success ? 3 : 2;
+        const got = outcome.resultCharId ? CHARACTER_BY_ID[outcome.resultCharId] : null;
+        const color = GRADE_META_BY[got?.grade ?? outcome.grade].color;
+        const skip = () => {
+          timers.current.forEach((t) => window.clearTimeout(t));
+          timers.current = [];
+          setFxStage(finalStage);
+          playFusionResult(outcome.grade, outcome.success, soundOn);
+        };
+        return (
+          <div className="overlay gradient">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(6px,1.4vh,18px)', width: 'min(1100px, 94dvw)' }}>
+              <div className={`ritual-stage ${outcome.success && outcome.grade === 'UR' ? 'shake' : ''} ${fxStage >= 2 ? 'flash' : ''}`} style={{ width: '100%', border: '1px solid rgba(217,185,106,.25)' }} data-testid="fusion-fx">
+                <ParticleField color={color} quality={fxQuality} active={fxStage >= 1} seed={outcome.resultCharId ?? 7} />
+                {fxStage < finalStage ? (
+                  <MagicCircle grade={outcome.grade} state={fxStage >= 1 ? 'burst' : 'charging'} size={220} />
+                ) : outcome.success && got ? (
+                  <div className="card result-card" style={{ width: 'clamp(100px,24vh,240px)', borderColor: `${color}aa` }}>
+                    <div className="card-art" style={{ background: `radial-gradient(120% 80% at 50% 25%, ${color}22, #0a1713 72%)` }}><CardArt ch={got} /></div>
+                    <div className="card-shade" />
+                    <div className="card-badge" style={{ color }}>{got.grade}</div>
+                    <div className="card-info"><div className="card-name">{got.name}</div><div className="card-meta">{got.attribute} · {got.role}</div></div>
+                  </div>
+                ) : (
+                  <MagicCircle grade={outcome.grade} state="cracked" size={200} />
+                )}
+                <div className="ritual-title" style={{ position: 'absolute', bottom: 6, left: 8, right: 8 }}>
+                  {fxStage < finalStage
+                    ? (outcome.success ? '기억을 봉합하는 중…' : '기억이 흩어지는 중…')
+                    : outcome.success ? `${outcome.grade} → ${got?.grade ?? rule.to} 합성 성공` : '합성 실패'}
                 </div>
-              );
-            })()}
-            <div className="rowflex" style={{ gap: 10 }}>
-              {outcome.success && <span className="tag gold">투입 재료 전부 소멸 · 새 카드 1장</span>}
-              {!outcome.success && outcome.returned.map((id, i) => <span className="tag" key={i}>반환 · {CHARACTER_BY_ID[id].name}</span>)}
-              {!outcome.success && <span className="tag red">소멸 {outcome.destroyed.length}장</span>}
+                {fxStage < finalStage && <button className="btn tiny-btn ghost fx-skip" onClick={skip} data-testid="fusion-skip">건너뛰기</button>}
+              </div>
+              {fxStage >= finalStage && (
+                <>
+                  <div className="rowflex" style={{ gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+                    {outcome.success && <span className="tag gold">새 카드 1장 · 도감 등록</span>}
+                    {!outcome.success && outcome.returned.map((id, i) => <span className="tag" key={i}>반환 · {CHARACTER_BY_ID[id].name}</span>)}
+                    {!outcome.success && <span className="tag red">소멸 {outcome.destroyed.length}장</span>}
+                  </div>
+                  <button className="btn primary" onClick={closeOutcome} data-testid="fusion-close">확인</button>
+                </>
+              )}
             </div>
-            <button className="btn primary" onClick={closeOutcome} data-testid="fusion-close">확인</button>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

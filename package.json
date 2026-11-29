@@ -9,7 +9,9 @@
     "preview": "vite preview --host 0.0.0.0 --port 4180 --strictPort",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
-    "test:e2e": "python3 tests/e2e/run_e2e.py"
+    "test:e2e": "python3 tests/e2e/run_e2e.py",
+    "prebuild": "node tools/gen_art_manifest.mjs",
+    "predev": "node tools/gen_art_manifest.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

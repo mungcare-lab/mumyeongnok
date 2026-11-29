@@ -1,0 +1,432 @@
+[
+  {
+    "id": 1,
+    "name": "하르피온",
+    "grade": "N",
+    "race": "인간",
+    "job": "보병",
+    "attribute": "빛",
+    "file": "art/n_harpion.webp",
+    "bytes": 91468
+  },
+  {
+    "id": 2,
+    "name": "그라토스",
+    "grade": "N",
+    "race": "야수",
+    "job": "추격자",
+    "attribute": "바람",
+    "file": "art/n_grathos.webp",
+    "bytes": 113470
+  },
+  {
+    "id": 3,
+    "name": "트라칸",
+    "grade": "N",
+    "race": "수인",
+    "job": "전사",
+    "attribute": "불",
+    "file": "art/n_trakhan.webp",
+    "bytes": 98914
+  },
+  {
+    "id": 4,
+    "name": "나세라",
+    "grade": "N",
+    "race": "인간",
+    "job": "도적",
+    "attribute": "어둠",
+    "file": "art/n_nasera.webp",
+    "bytes": 86520
+  },
+  {
+    "id": 5,
+    "name": "도르칸",
+    "grade": "N",
+    "race": "야수",
+    "job": "전사",
+    "attribute": "대지",
+    "file": "art/n_dorkhan.webp",
+    "bytes": 92820
+  },
+  {
+    "id": 6,
+    "name": "미노르",
+    "grade": "N",
+    "race": "골렘",
+    "job": "수호자",
+    "attribute": "대지",
+    "file": "art/n_minor.webp",
+    "bytes": 93774
+  },
+  {
+    "id": 7,
+    "name": "벨키아",
+    "grade": "N",
+    "race": "야수",
+    "job": "정찰병",
+    "attribute": "바람",
+    "file": "art/n_belkia.webp",
+    "bytes": 94924
+  },
+  {
+    "id": 8,
+    "name": "케르반",
+    "grade": "N",
+    "race": "수인",
+    "job": "전사",
+    "attribute": "대지",
+    "file": "art/n_kervan.webp",
+    "bytes": 92134
+  },
+  {
+    "id": 9,
+    "name": "가르디온",
+    "grade": "N",
+    "race": "인간",
+    "job": "방패병",
+    "attribute": "빛",
+    "file": "art/n_gardion.webp",
+    "bytes": 95576
+  },
+  {
+    "id": 10,
+    "name": "미호라",
+    "grade": "N",
+    "race": "수인",
+    "job": "도적",
+    "attribute": "번개",
+    "file": "art/n_mihora.webp",
+    "bytes": 96126
+  },
+  {
+    "id": 11,
+    "name": "티르반",
+    "grade": "N",
+    "race": "드워프",
+    "job": "광부",
+    "attribute": "대지",
+    "file": "art/n_tirvan.webp",
+    "bytes": 87618
+  },
+  {
+    "id": 12,
+    "name": "토리안",
+    "grade": "N",
+    "race": "언데드",
+    "job": "창병",
+    "attribute": "어둠",
+    "file": "art/n_torian.webp",
+    "bytes": 93384
+  },
+  {
+    "id": 13,
+    "name": "바스티아",
+    "grade": "N",
+    "race": "괴수",
+    "job": "독거미",
+    "attribute": "자연",
+    "file": "art/n_bastia.webp",
+    "bytes": 100002
+  },
+  {
+    "id": 14,
+    "name": "이란크",
+    "grade": "N",
+    "race": "인간",
+    "job": "궁수",
+    "attribute": "불",
+    "file": "art/n_irank.webp",
+    "bytes": 89748
+  },
+  {
+    "id": 15,
+    "name": "나테온",
+    "grade": "N",
+    "race": "인간",
+    "job": "마법사",
+    "attribute": "번개",
+    "file": "art/n_nateon.webp",
+    "bytes": 90132
+  },
+  {
+    "id": 16,
+    "name": "백루스",
+    "grade": "N",
+    "race": "야수",
+    "job": "전사",
+    "attribute": "물",
+    "file": "art/n_backrus.webp",
+    "bytes": 118600
+  },
+  {
+    "id": 17,
+    "name": "현카르",
+    "grade": "N",
+    "race": "괴수",
+    "job": "거북",
+    "attribute": "대지",
+    "file": "art/n_hynkar.webp",
+    "bytes": 93416
+  },
+  {
+    "id": 20,
+    "name": "코르비",
+    "grade": "N",
+    "race": "골렘",
+    "job": "아기 돌골렘",
+    "attribute": "대지",
+    "file": "art/n_korbi.webp",
+    "bytes": 93766
+  },
+  {
+    "id": 21,
+    "name": "메르디아",
+    "grade": "R",
+    "race": "정령",
+    "job": "정령술사",
+    "attribute": "물",
+    "file": "art/r_merdia.webp",
+    "bytes": 104204
+  },
+  {
+    "id": 22,
+    "name": "헤르카스",
+    "grade": "R",
+    "race": "야수",
+    "job": "전사",
+    "attribute": "바람",
+    "file": "art/r_herkas.webp",
+    "bytes": 115580
+  },
+  {
+    "id": 23,
+    "name": "아폴리온",
+    "grade": "R",
+    "race": "인간",
+    "job": "암흑 마법사",
+    "attribute": "어둠",
+    "file": "art/r_apollion.webp",
+    "bytes": 90902
+  },
+  {
+    "id": 24,
+    "name": "호르카",
+    "grade": "R",
+    "race": "괴수",
+    "job": "그리핀",
+    "attribute": "번개",
+    "file": "art/r_horka.webp",
+    "bytes": 99086
+  },
+  {
+    "id": 25,
+    "name": "세타론",
+    "grade": "R",
+    "race": "정령",
+    "job": "고대 나무",
+    "attribute": "대지",
+    "file": "art/r_setharon.webp",
+    "bytes": 124932
+  },
+  {
+    "id": 26,
+    "name": "세크리아",
+    "grade": "R",
+    "race": "엘프",
+    "job": "궁수",
+    "attribute": "어둠",
+    "file": "art/r_sekria.webp",
+    "bytes": 64720
+  },
+  {
+    "id": 27,
+    "name": "헬리아",
+    "grade": "R",
+    "race": "인간",
+    "job": "검사",
+    "attribute": "불",
+    "file": "art/r_helia.webp",
+    "bytes": 89358
+  },
+  {
+    "id": 29,
+    "name": "인드론",
+    "grade": "R",
+    "race": "고대 병기",
+    "job": "수호병",
+    "attribute": "번개",
+    "file": "art/r_indron.webp",
+    "bytes": 96384
+  },
+  {
+    "id": 30,
+    "name": "이세리아",
+    "grade": "R",
+    "race": "인간",
+    "job": "얼음 마법사",
+    "attribute": "물",
+    "file": "art/r_iseria.webp",
+    "bytes": 115664
+  },
+  {
+    "id": 31,
+    "name": "로키안",
+    "grade": "R",
+    "race": "인간",
+    "job": "암살자",
+    "attribute": "공허",
+    "file": "art/r_lokian.webp",
+    "bytes": 76206
+  },
+  {
+    "id": 32,
+    "name": "피피",
+    "grade": "R",
+    "race": "정령",
+    "job": "씨앗 요정",
+    "attribute": "바람",
+    "file": "art/r_pipi.webp",
+    "bytes": 93788
+  },
+  {
+    "id": 33,
+    "name": "아테리아",
+    "grade": "SR",
+    "race": "인간",
+    "job": "여전사",
+    "attribute": "빛",
+    "file": "art/sr_atheria.webp",
+    "bytes": 105576
+  },
+  {
+    "id": 34,
+    "name": "아누카스",
+    "grade": "SR",
+    "race": "언데드",
+    "job": "심판관",
+    "attribute": "어둠",
+    "file": "art/sr_anukas.webp",
+    "bytes": 95434
+  },
+  {
+    "id": 35,
+    "name": "오르시온",
+    "grade": "SR",
+    "race": "수인",
+    "job": "군주",
+    "attribute": "불",
+    "file": "art/sr_orsion.webp",
+    "bytes": 101916
+  },
+  {
+    "id": 36,
+    "name": "천무랑",
+    "grade": "SR",
+    "race": "인간",
+    "job": "무사",
+    "attribute": "바람",
+    "file": "art/sr_cheonmurang.webp",
+    "bytes": 94560
+  },
+  {
+    "id": 37,
+    "name": "펜라스",
+    "grade": "SR",
+    "race": "야수",
+    "job": "거대 늑대",
+    "attribute": "물",
+    "file": "art/sr_penras.webp",
+    "bytes": 139698
+  },
+  {
+    "id": 38,
+    "name": "요르카인",
+    "grade": "SR",
+    "race": "용족",
+    "job": "독룡",
+    "attribute": "자연",
+    "file": "art/sr_yorkain.webp",
+    "bytes": 72542
+  },
+  {
+    "id": 39,
+    "name": "칼리온",
+    "grade": "SR",
+    "race": "마족",
+    "job": "마녀",
+    "attribute": "공허",
+    "file": "art/sr_kalion.webp",
+    "bytes": 94194
+  },
+  {
+    "id": 41,
+    "name": "레비아스",
+    "grade": "SSR",
+    "race": "용족",
+    "job": "고대용",
+    "attribute": "물",
+    "file": "art/ssr_levias.webp",
+    "bytes": 93538
+  },
+  {
+    "id": 42,
+    "name": "네크라스",
+    "grade": "SSR",
+    "race": "언데드",
+    "job": "해골왕",
+    "attribute": "공허",
+    "file": "art/ssr_necras.webp",
+    "bytes": 91742
+  },
+  {
+    "id": 43,
+    "name": "볼트란",
+    "grade": "SSR",
+    "race": "초월체",
+    "job": "집행자",
+    "attribute": "번개",
+    "file": "art/ssr_voltran.webp",
+    "bytes": 93944
+  },
+  {
+    "id": 44,
+    "name": "아르비엘",
+    "grade": "SSR",
+    "race": "천사",
+    "job": "수호천사",
+    "attribute": "빛",
+    "file": "art/ssr_arbiel.webp",
+    "bytes": 113336
+  },
+  {
+    "id": 46,
+    "name": "제라티온",
+    "grade": "UR",
+    "race": "용족",
+    "job": "절대군주",
+    "attribute": "빛",
+    "file": "art/ur_zerathion.webp",
+    "bytes": 107178
+  },
+  {
+    "id": 47,
+    "name": "발카르",
+    "grade": "UR",
+    "race": "마족",
+    "job": "예언자",
+    "attribute": "공허",
+    "file": "art/ur_balkar.webp",
+    "bytes": 80154
+  },
+  {
+    "id": 49,
+    "name": "카이베론",
+    "grade": "UR",
+    "race": "초월체",
+    "job": "재생의 신",
+    "attribute": "빛",
+    "file": "art/ur_kaiveron.webp",
+    "bytes": 103806
+  }
+]

@@ -68,6 +68,18 @@ function readEnvelope(raw: string | null): { ok: boolean; state?: SaveData } {
   }
 }
 
+/** 캐릭터별 6슬롯 장착을 항상 6칸으로 보정한다. */
+function normalizeLoadouts(raw: Record<string, (string | null)[]> | undefined): Record<string, (string | null)[]> {
+  const out: Record<string, (string | null)[]> = {};
+  for (const [charId, slots] of Object.entries(raw ?? {})) {
+    if (!Array.isArray(slots)) continue;
+    const fixed: (string | null)[] = [null, null, null, null, null, null];
+    for (let i = 0; i < 6; i++) fixed[i] = typeof slots[i] === 'string' ? slots[i] : null;
+    out[charId] = fixed;
+  }
+  return out;
+}
+
 export function migrate(data: SaveData): SaveData {
   const base = createInitialState(data.createdAt ?? Date.now(), data.seed ?? 20261129);
   const merged: SaveData = {
@@ -86,6 +98,26 @@ export function migrate(data: SaveData): SaveData {
     relicInventory: data.relicInventory ?? {},
     materialInventory: data.materialInventory ?? {},
     relicCodex: Array.isArray(data.relicCodex) ? data.relicCodex : [],
+    relicLoadouts: normalizeLoadouts(data.relicLoadouts),
+    party: Array.isArray(data.party) ? data.party.filter((id) => Number.isFinite(id)).slice(0, 5) : [],
+    battleSize: data.battleSize === 5 ? 5 : 3,
+    monsterCodex: data.monsterCodex ?? {},
+    fieldProgress: {
+      hunts: data.fieldProgress?.hunts ?? {},
+      eliteKills: data.fieldProgress?.eliteKills ?? 0,
+      bossKills: data.fieldProgress?.bossKills ?? 0,
+      bossBestRounds: data.fieldProgress?.bossBestRounds ?? null,
+      lastBossAt: data.fieldProgress?.lastBossAt ?? null,
+      chestsOpened: data.fieldProgress?.chestsOpened ?? 0,
+      gathers: data.fieldProgress?.gathers ?? {},
+      exploredClaimed: Array.isArray(data.fieldProgress?.exploredClaimed) ? data.fieldProgress.exploredClaimed : [],
+      hiddenFound: data.fieldProgress?.hiddenFound ?? false,
+    },
+    battleStats: {
+      battles: data.battleStats?.battles ?? 0,
+      wins: data.battleStats?.wins ?? 0,
+      defeats: data.battleStats?.defeats ?? 0,
+    },
     fieldState: {
       regions: data.fieldState?.regions ?? {},
       gatherCooldowns: data.fieldState?.gatherCooldowns ?? {},

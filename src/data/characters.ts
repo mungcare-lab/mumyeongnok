@@ -174,7 +174,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「최후의 방선」 도발 중 피격 시 아군 전열 1인의 상태이상 1개 해제"
     ],
     "flavor": "폐허가 된 왕성의 마지막 문을 지키는 노병. 명령 없이도 자리를 뜨지 않는다.",
-    "art": null,
+    "art": "art/n_harpion.webp",
     "region": "봉합의 도서관",
     "faction": "균열추적자"
   },
@@ -298,7 +298,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「회색 돌풍」 회피 3회 누적 시 무리 사냥 쿨타임 초기화"
     ],
     "flavor": "눈보라 속에서 무리를 잃은 늑대. 달빛 아래에서만 울음소리를 낸다.",
-    "art": null,
+    "art": "art/n_grathos.webp",
     "region": "이끼 숲의 종탑",
     "faction": "무명의 기록관"
   },
@@ -422,7 +422,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「용암의 일격」 화상 3중첩 적 처치 시 아군 전체 행동 게이지 +10%"
     ],
     "flavor": "사막 화산의 도마뱀 부족 출신. 뜨거운 것을 두려워하지 않는 유일한 전사.",
-    "art": null,
+    "art": "art/n_trakhan.webp",
     "region": "잿빛 회랑",
     "faction": "봉합사"
   },
@@ -546,7 +546,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「밤의 장막」 은신 중 처치 시 은신 1턴 연장"
     ],
     "flavor": "왕궁의 촛불을 세 번 끈 도둑. 이름 대신 그림자만 남겼다.",
-    "art": null,
+    "art": "art/n_nasera.webp",
     "region": "공허의 제단",
     "faction": "균열추적자"
   },
@@ -670,7 +670,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「광폭의 함성」 기절시킨 적 1인당 자신의 방어 +5%(최대 3중첩)"
     ],
     "flavor": "부족을 버리고 인간 용병단에 남은 오크. 약속만은 지킨다.",
-    "art": null,
+    "art": "art/n_dorkhan.webp",
     "region": "잿빛 회랑",
     "faction": "무명의 기록관"
   },
@@ -794,7 +794,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「산사태」 보호막이 깨질 때 적 전열에 방어 50% 피해"
     ],
     "flavor": "폐광에서 깨어난 하급 골렘. 주인의 이름을 아직 기억한다.",
-    "art": null,
+    "art": "art/n_minor.webp",
     "region": "잿빛 회랑",
     "faction": "봉합사"
   },
@@ -918,7 +918,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「침묵의 급강하」 표식 대상 처치 시 적 전체에 표식 1턴"
     ],
     "flavor": "밤에만 날개를 펴는 정찰병. 낮에는 늘 졸고 있다.",
-    "art": null,
+    "art": "art/n_belkia.webp",
     "region": "이끼 숲의 종탑",
     "faction": "균열추적자"
   },
@@ -1042,7 +1042,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「대지의 고동」 방어 감소 대상 공격 시 자신 체력 3% 회복"
     ],
     "flavor": "경기장에서 100번 이기고도 주인을 찾지 못한 황소 수인.",
-    "art": null,
+    "art": "art/n_kervan.webp",
     "region": "잿빛 회랑",
     "faction": "무명의 기록관"
   },
@@ -1166,7 +1166,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「불굴의 방패」 보호막 보유 중 사망 시 아군 전체 보호막 10%"
     ],
     "flavor": "성문을 지키다 이름을 잃은 방패병. 방패에는 아직 왕가의 문장이 남아 있다.",
-    "art": null,
+    "art": "art/n_gardion.webp",
     "region": "봉합의 도서관",
     "faction": "봉합사"
   },
@@ -1290,7 +1290,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「천둥 꼬리」 감전 2중첩 적 공격 시 기절 1턴(전투당 2회)"
     ],
     "flavor": "여우 수인 부락의 말썽꾼. 번개를 훔쳐 달아난 죄로 추방되었다.",
-    "art": null,
+    "art": "art/n_mihora.webp",
     "region": "심연의 항구",
     "faction": "균열추적자"
   },
@@ -1414,7 +1414,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「지맥의 분노」 기절시킨 적 1인당 아군 전체 게이지 +5%"
     ],
     "flavor": "지하 3천 미터에서 노래하는 드워프. 지상의 햇빛을 두려워한다.",
-    "art": null,
+    "art": "art/n_tirvan.webp",
     "region": "잿빛 회랑",
     "faction": "무명의 기록관"
   },
@@ -1538,7 +1538,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「해골의 맹세」 부활 효과 1회 추가(전투당 1회)"
     ],
     "flavor": "이름을 잊은 해골 병사. 아직 끝나지 않은 전쟁의 명령을 따른다.",
-    "art": null,
+    "art": "art/n_torian.webp",
     "region": "공허의 제단",
     "faction": "봉합사"
   },
@@ -1662,7 +1662,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「독의 포식」 속박 중인 적이 받는 중독 피해 2배"
     ],
     "flavor": "숲의 폐광에 사는 거대 독거미. 실로 만든 인형을 모은다.",
-    "art": null,
+    "art": "art/n_bastia.webp",
     "region": "이끼 숲의 종탑",
     "faction": "균열추적자"
   },
@@ -1786,7 +1786,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「태양의 화살」 화상 대상 처치 시 화상 1중첩을 다른 적에게 이전"
     ],
     "flavor": "사막의 대상단에서 쫓겨난 명사수. 물보다 불을 믿는다.",
-    "art": null,
+    "art": "art/n_irank.webp",
     "region": "잿빛 회랑",
     "faction": "무명의 기록관"
   },
@@ -1910,7 +1910,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「뇌운 소환」 감전 3중첩 적에게 연쇄 번개 즉시 재발동(전투당 1회)"
     ],
     "flavor": "왕립 마법학원 낙제생. 졸업 시험에서 번개로 교실을 태웠다.",
-    "art": null,
+    "art": "art/n_nateon.webp",
     "region": "심연의 항구",
     "faction": "봉합사"
   },
@@ -2034,7 +2034,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「빙판 강타」 둔화 적 1인당 자신의 방어 +6%(최대 3중첩)"
     ],
     "flavor": "빙하 아래에서 잠든 멧돼지. 깨우면 계곡이 무너진다.",
-    "art": null,
+    "art": "art/n_backrus.webp",
     "region": "심연의 항구",
     "faction": "균열추적자"
   },
@@ -2158,7 +2158,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「대지 방벽」 보호막 보유 아군이 피격 시 자신 게이지 +5%"
     ],
     "flavor": "천 년을 산 바위 거북. 등껍질에 고대 문자가 새겨져 있다.",
-    "art": null,
+    "art": "art/n_hynkar.webp",
     "region": "잿빛 회랑",
     "faction": "무명의 기록관"
   },
@@ -2530,7 +2530,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「돌멩이 비」 컬렉션 등록 시 조약돌 장식 해금, 아군 전체 방어 +1%"
     ],
     "flavor": "광산 깊은 곳에서 태어난 아기 골렘. 손바닥만 한 돌을 보물처럼 쥐고 있다.",
-    "art": null,
+    "art": "art/n_korbi.webp",
     "region": "잿빛 회랑",
     "faction": "무명의 기록관"
   },
@@ -2654,7 +2654,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「심연의 노래」 둔화 적 3인 이상일 때 궁극기 쿨타임 -1"
     ],
     "flavor": "바다의 목소리를 듣는 정령술사. 육지에 오면 늘 갈증을 느낀다.",
-    "art": null,
+    "art": "art/r_merdia.webp",
     "region": "심연의 항구",
     "faction": "봉합사"
   },
@@ -2778,7 +2778,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「백호의 포효」 연격 3회 적중 시 다음 액티브 2회 발동"
     ],
     "flavor": "설원 산맥의 백호 수인 족장. 싸움보다 사냥을 즐긴다.",
-    "art": null,
+    "art": "art/r_herkas.webp",
     "region": "이끼 숲의 종탑",
     "faction": "균열추적자"
   },
@@ -2902,7 +2902,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「어둠의 파도」 공포 적 처치 시 아군 전체 게이지 +15%"
     ],
     "flavor": "금지된 서고의 마지막 사서. 책을 태운 왕국을 저주한다.",
-    "art": null,
+    "art": "art/r_apollion.webp",
     "region": "공허의 제단",
     "faction": "무명의 기록관"
   },
@@ -3026,7 +3026,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「폭풍의 날개」 후열 처치 시 다음 행동 게이지 100%"
     ],
     "flavor": "폭풍 속에서만 사냥하는 그리핀. 번개를 먹이로 삼는다.",
-    "art": null,
+    "art": "art/r_horka.webp",
     "region": "심연의 항구",
     "faction": "봉합사"
   },
@@ -3150,7 +3150,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「숲의 재생」 보호막 아군 피격 시 반격(공격력 60%, 전투당 3회)"
     ],
     "flavor": "천 년 된 숲의 수호자. 말을 잊었지만 노래는 기억한다.",
-    "art": null,
+    "art": "art/r_setharon.webp",
     "region": "잿빛 회랑",
     "faction": "균열추적자"
   },
@@ -3274,7 +3274,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「달 없는 밤」 은신 중 처치 시 은신 유지(전투당 2회)"
     ],
     "flavor": "어둠의 숲에서 추방된 다크 엘프. 자신의 귀를 스스로 베었다.",
-    "art": null,
+    "art": "art/r_sekria.webp",
     "region": "공허의 제단",
     "faction": "무명의 기록관"
   },
@@ -3398,7 +3398,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「홍련 베기」 화상 3중첩 적 처치 시 폭발(주변 80% 피해)"
     ],
     "flavor": "불타는 고향을 등진 검사. 검집 대신 화로를 짊어진다.",
-    "art": null,
+    "art": "art/r_helia.webp",
     "region": "잿빛 회랑",
     "faction": "봉합사"
   },
@@ -3646,7 +3646,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「과부하 방벽」 보호막 파괴 시 적 전체 감전 1턴"
     ],
     "flavor": "폐허에서 발굴된 고대 병기. 아직 종료되지 않은 명령을 수행 중이다.",
-    "art": null,
+    "art": "art/r_indron.webp",
     "region": "심연의 항구",
     "faction": "무명의 기록관"
   },
@@ -3770,7 +3770,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「설원의 감옥」 빙결 2회 적중 시 다음 액티브 쿨타임 초기화"
     ],
     "flavor": "북부 마법탑의 냉기 연구자. 감정을 얼리는 법을 먼저 배웠다.",
-    "art": null,
+    "art": "art/r_iseria.webp",
     "region": "심연의 항구",
     "faction": "봉합사"
   },
@@ -3894,7 +3894,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「무명의 밤」 은신 해제 시 다음 공격 치명타 확률 +30%"
     ],
     "flavor": "얼굴을 바꾸는 가면을 쓴 암살자. 자신의 진짜 얼굴도 잊었다.",
-    "art": null,
+    "art": "art/r_lokian.webp",
     "region": "공허의 제단",
     "faction": "균열추적자"
   },
@@ -4018,7 +4018,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「씨앗 폭풍」 컬렉션 등록 시 씨앗 날개 해금, 아군 전체 속도 +1%"
     ],
     "flavor": "민들레 씨앗에서 태어난 요정. 바람이 부는 곳이면 어디든 간다.",
-    "art": null,
+    "art": "art/r_pipi.webp",
     "region": "이끼 숲의 종탑",
     "faction": "무명의 기록관"
   },
@@ -4158,7 +4158,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「월식의 춤」 표식 3중첩 적 공격 시 방어 무시 30%"
     ],
     "flavor": "달이 뜨면 왕국의 폐허를 지키는 여전사. 그림자가 두 개다.",
-    "art": null,
+    "art": "art/sr_atheria.webp",
     "region": "봉합의 도서관",
     "faction": "봉합사"
   },
@@ -4298,7 +4298,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「망자의 법정」 아군 사망 시 적 전체 속박 1턴(전투당 1회)"
     ],
     "flavor": "죽은 자들의 법을 집행하는 심판관. 산 자의 변론은 듣지 않는다.",
-    "art": null,
+    "art": "art/sr_anukas.webp",
     "region": "공허의 제단",
     "faction": "균열추적자"
   },
@@ -4438,7 +4438,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「태양 왕좌」 화상 적 처치 시 아군 전체 공격력 +5%(3중첩)"
     ],
     "flavor": "황금 사자 수인의 군주. 왕관 대신 상처를 쓰고 있다.",
-    "art": null,
+    "art": "art/sr_orsion.webp",
     "region": "잿빛 회랑",
     "faction": "무명의 기록관"
   },
@@ -4578,7 +4578,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「무영의 검」 적 처치 시 행동 게이지 50% 회복(턴당 1회)"
     ],
     "flavor": "동방에서 건너온 무사. 검을 뽑지 않고 이기는 법을 찾고 있다.",
-    "art": null,
+    "art": "art/sr_cheonmurang.webp",
     "region": "이끼 숲의 종탑",
     "faction": "봉합사"
   },
@@ -4718,7 +4718,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「설원의 왕」 둔화 적 3인 이상일 때 자신 면역 1회"
     ],
     "flavor": "빙하를 지키는 거대 늑대. 키리온의 오랜 벗이다.",
-    "art": null,
+    "art": "art/sr_penras.webp",
     "region": "심연의 항구",
     "faction": "균열추적자"
   },
@@ -4858,7 +4858,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「독룡의 소용돌이」 중독 3중첩 적 사망 시 중독을 인접 적에게 이전"
     ],
     "flavor": "심해에 잠든 독룡. 숨결 한 번에 항로가 끊긴다.",
-    "art": null,
+    "art": "art/sr_yorkain.webp",
     "region": "이끼 숲의 종탑",
     "faction": "무명의 기록관"
   },
@@ -4998,7 +4998,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「빈자리의 의식」 적 시너지 봉인 성공 시 아군 전체 게이지 +10%"
     ],
     "flavor": "사막의 계약 마녀. 이름을 부르면 무엇이든 값을 치르게 한다.",
-    "art": null,
+    "art": "art/sr_kalion.webp",
     "region": "공허의 제단",
     "faction": "봉합사"
   },
@@ -5262,7 +5262,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「심연의 해일」 궁극기 사용 후 둔화 적 전체 빙결 1턴(전투당 1회)"
     ],
     "flavor": "심해 1만 미터에 사는 고대용. 배 위에서 들리는 노랫소리가 그의 숨결이다.",
-    "art": null,
+    "art": "art/ssr_levias.webp",
     "region": "심연의 항구",
     "faction": "무명의 기록관"
   },
@@ -5402,7 +5402,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「불멸의 군세」 해골 병사 최대 3기, 3기 생존 시 궁극기 쿨타임 -2"
     ],
     "flavor": "천 년 전 멸망한 왕국의 해골왕. 왕좌만은 아직 버리지 못했다.",
-    "art": null,
+    "art": "art/ssr_necras.webp",
     "region": "공허의 제단",
     "faction": "봉합사"
   },
@@ -5542,7 +5542,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「천벌」 천벌 사용 후 다음 액티브 즉시 발동(전투당 1회)"
     ],
     "flavor": "폭풍의 이름으로 심판을 집행하는 초월체. 감정을 번개로 바꾼다.",
-    "art": null,
+    "art": "art/ssr_voltran.webp",
     "region": "심연의 항구",
     "faction": "균열추적자"
   },
@@ -5682,7 +5682,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「천상의 성역」 부활 사용 후 아군 전체 보호막 15%"
     ],
     "flavor": "여섯 날개를 가진 천사. 지상에 내려온 이유를 스스로도 모른다.",
-    "art": null,
+    "art": "art/ssr_arbiel.webp",
     "region": "봉합의 도서관",
     "faction": "무명의 기록관"
   },
@@ -5962,7 +5962,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「천공의 왕좌」 궁극기 사용 시 표식 적 전체 1턴 기절(전투당 1회)"
     ],
     "flavor": "천공을 다스리는 용족의 절대군주. 왕좌는 구름 위에 있다.",
-    "art": null,
+    "art": "art/ur_zerathion.webp",
     "region": "봉합의 도서관",
     "faction": "균열추적자"
   },
@@ -6118,7 +6118,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「예정된 종말」 시너지 봉인 성공 시 적 전체 균열 1턴"
     ],
     "flavor": "이미 끝난 미래를 읽는 예언자. 그래서 아무것도 바꾸지 않는다.",
-    "art": null,
+    "art": "art/ur_balkar.webp",
     "region": "공허의 제단",
     "faction": "무명의 기록관"
   },
@@ -6430,7 +6430,7 @@ export const CHARACTERS: Character[] = [
       "5성: 궁극기 「새벽의 순환」 부활 대상에게 2턴 피해 면역 부여"
     ],
     "flavor": "파멸 직후의 새벽을 관장하는 신. 끝을 보았기에 다시 시작한다.",
-    "art": null,
+    "art": "art/ur_kaiveron.webp",
     "region": "봉합의 도서관",
     "faction": "균열추적자"
   },

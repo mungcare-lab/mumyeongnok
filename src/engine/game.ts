@@ -63,15 +63,24 @@ export function createInitialState(now = Date.now(), seed = 20261129): SaveData 
     pity: { genesisFailStreak: 0, genesisTotal: 0 },
     collection: { registered: [], claimed: [] },
     logs: { summons: [], fusions: [] },
-    counters: { summons: 0, fusions: 0, genesisAttempts: 0 },
+    counters: { summons: 0, fusions: 0, genesisAttempts: 0, crafts: 0 },
     daily: { lastSupply: null, lastFreeSummon: null },
-    settings: { skipSummonAnim: true, quality: 'high', sound: false },
+    settings: { skipSummonAnim: true, quality: 'high', sound: true, effects: 'high', vibration: true },
     // V6.2 예약 슬롯 — 3단계에서 사용, 1·2단계는 빈 상태 유지
     relicSlots: [null, null, null, null, null, null],
     relicInventory: {},
     materialInventory: {},
     relicCodex: [],
+    relicLoadouts: {},
     fieldState: { regions: {}, gatherCooldowns: {}, spawnCooldowns: {} },
+    party: [],
+    battleSize: 3,
+    monsterCodex: {},
+    fieldProgress: {
+      hunts: {}, eliteKills: 0, bossKills: 0, bossBestRounds: null, lastBossAt: null,
+      chestsOpened: 0, gathers: {}, exploredClaimed: [], hiddenFound: false,
+    },
+    battleStats: { battles: 0, wins: 0, defeats: 0 },
   };
 }
 
@@ -519,6 +528,16 @@ export function devGrant(state: SaveData, now = Date.now()): SaveData {
   next.currencies.shards += DEV_GRANT.shards;
   next.currencies.tickets += DEV_GRANT.tickets;
   next.currencies.essence += DEV_GRANT.essence;
+  next.updatedAt = now;
+  return next;
+}
+
+/** 개발 모드: 50종 전 카드를 5장씩 지급(합성·각성·편성 검증용). */
+export function devGrantAllCards(state: SaveData, now = Date.now()): SaveData {
+  const next = clone(state);
+  for (const c of CHARACTERS) {
+    for (let i = 0; i < 5; i++) grant(next, c.id, now);
+  }
   next.updatedAt = now;
   return next;
 }

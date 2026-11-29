@@ -2,7 +2,9 @@
 // 기존 원화 7종(몰리·몽글·루루·포포·키리온·솔라디스·아르케온)은 실제 일러스트를 쓰고,
 // 나머지 43종은 제3장 '0원' 원칙에 따라 속성·종족·역할 데이터로 결정적으로 그린
 // 페이퍼컷 실루엣 아트로 처리한다(유료 생성·외주 0회).
+import { useEffect, useState } from 'react';
 import type { Character } from '../data/characters';
+import { ART_IDS } from '../data/artManifest';
 
 type Family = 'humanoid' | 'beast' | 'dragon' | 'spirit' | 'construct';
 
@@ -562,13 +564,22 @@ function Construct({ p, variant, role, job }: Fig & { job: string }) {
 }
 
 export function CardArt({ ch, className }: { ch: Character; className?: string }) {
-  if (ch.art) {
+  // V6.4: public/art/{id}.webp 가 있으면 자동 사용하고, 없으면 기존 원화, 그것도 없으면 데이터 아트.
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => setAttempt(0), [ch.id]);
+  const base = import.meta.env.BASE_URL || '/';
+  const candidates = [
+    ART_IDS.has(ch.id) ? `${base}art/${ch.id}.webp` : null,
+    ch.art ? `${base}${ch.art}` : null,
+  ].filter(Boolean) as string[];
+  if (attempt < candidates.length) {
     return (
       <div className={className} style={{ width: '100%', height: '100%' }}>
         <img
-          src={ch.art}
+          src={candidates[attempt]}
           alt={`${ch.name} 일러스트`}
           loading="lazy"
+          onError={() => setAttempt((a) => a + 1)}
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 16%' }}
         />
       </div>

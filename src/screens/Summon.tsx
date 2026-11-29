@@ -5,6 +5,7 @@ import { GRADE_META, GRADE_META_BY, SUMMON_COST } from '../data/config';
 import { createRandom, randomSeed } from '../engine/rng';
 import { summon, toggleSetting, type SummonResult } from '../engine/game';
 import { CardArt } from '../components/CardArt';
+import { ATTRIBUTE_META } from '../components/CardTile';
 import { ProbabilityTable } from '../components/CardTile';
 
 export function SummonScreen() {
@@ -68,7 +69,7 @@ export function SummonScreen() {
         <div className="panel-title">
           봉합의 제단 <span className="sub">흩어진 기억을 부른다</span>
         </div>
-        <div style={{ flex: 1, position: 'relative', borderRadius: 18, border: '1px solid rgba(217,185,106,.25)', overflow: 'hidden', display: 'grid', placeItems: 'center', background: 'radial-gradient(600px 380px at 50% 50%, rgba(60,110,88,.4), rgba(6,16,13,.9))' }}>
+        <div style={{ flex: 1, minHeight: 'clamp(110px,28vh,420px)', position: 'relative', borderRadius: 18, border: '1px solid rgba(217,185,106,.25)', overflow: 'hidden', display: 'grid', placeItems: 'center', background: 'radial-gradient(600px 380px at 50% 50%, rgba(60,110,88,.4), rgba(6,16,13,.9))' }}>
           <div style={{ position: 'absolute', inset: '24px 120px', border: '1px solid rgba(217,185,106,.2)', borderRadius: '200px 200px 0 0' }} />
           <div className="altar" aria-hidden="true">
             <div className="altar-ring" />
@@ -77,13 +78,13 @@ export function SummonScreen() {
             <div className="altar-caption">기억의 봉합</div>
           </div>
           <div style={{ textAlign: 'center', zIndex: 2 }}>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: 34, color: 'var(--paper)' }}>
+            <div style={{ fontFamily: 'var(--serif)', fontSize: 'var(--fs-xl)', color: 'var(--paper)' }}>
               {canFree ? '오늘의 무료 소환 1회' : '기억의 파편으로 소환'}
             </div>
             <div className="small muted" style={{ marginTop: 10 }}>
               연출 건너뛰기 {state.settings.skipSummonAnim ? '켜짐' : '꺼짐'} · 결과는 즉시 확인할 수 있습니다
             </div>
-            <div className="rowflex" style={{ gap: 20, justifyContent: 'center', marginTop: 34 }}>
+            <div className="rowflex" style={{ gap: 'clamp(4px,1vw,16px)', justifyContent: 'center', marginTop: 'clamp(8px,2.4vh,30px)', flexWrap: 'wrap' }}>
               <button className="btn primary" onClick={() => doSummon(10)} data-testid="summon-ten">
                 ✧ 10회 소환
               </button>
@@ -133,8 +134,8 @@ export function SummonScreen() {
 
       {results && (
         <div className="overlay gradient" onClick={() => setResults(null)}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26, width: 1800 }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: 40, color: 'var(--paper)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(8px,2vh,24px)', width: 'min(1700px, 96dvw)', maxHeight: '94dvh' }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ fontFamily: 'var(--serif)', fontSize: 'var(--fs-2xl)', color: 'var(--paper)' }}>
               {results.length}장의 기억이 되돌아왔다
             </div>
             <div className="reveal-row">
@@ -143,15 +144,19 @@ export function SummonScreen() {
                 return (
                   <div
                     key={i}
-                    className={`reveal-card ${r.isNew ? 'new' : 'dup'}`}
-                    style={{ animationDelay: `${Math.min(i, 9) * 0.07}s`, borderColor: `${GRADE_META_BY[r.grade].color}aa` }}
+                    className={`reveal-card grade-${r.grade} ${r.isNew ? 'new' : 'dup'}`}
+                    style={{ animationDelay: `${Math.min(i, 9) * 0.07}s`, ['--grade-color' as string]: GRADE_META_BY[r.grade].color }}
                     onClick={() => { setResults(null); go('detail', ch.id); }}
+                    data-new={r.isNew ? '1' : '0'}
                   >
-                    <CardArt ch={ch} />
+                    <div className="card-art" style={{ background: `radial-gradient(120% 80% at 50% 25%, ${ATTRIBUTE_META[ch.attribute]?.color ?? '#f0cf7d'}22, #0a1713 72%)` }}>
+                      <CardArt ch={ch} />
+                      <span className="attr-emblem" aria-hidden>{ATTRIBUTE_META[ch.attribute]?.glyph ?? '✧'}</span>
+                    </div>
                     <div className="card-shade" />
-                    <div style={{ position: 'absolute', bottom: 10, left: 12, right: 12 }}>
-                      <div style={{ fontFamily: 'var(--serif)', fontSize: 20, color: 'var(--paper)' }}>{ch.name}</div>
-                      <div style={{ fontSize: 12, color: GRADE_META_BY[r.grade].color }}>{r.grade} · {ch.attribute}</div>
+                    <div style={{ position: 'absolute', bottom: 6, left: 8, right: 8 }}>
+                      <div style={{ fontFamily: 'var(--serif)', fontSize: 'var(--fs-sm)', color: 'var(--paper)' }}>{ch.name}</div>
+                      <div style={{ fontSize: 'var(--fs-xs)', color: GRADE_META_BY[r.grade].color }}>{r.grade} · {ch.attribute}</div>
                     </div>
                   </div>
                 );

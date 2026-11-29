@@ -2,13 +2,17 @@ import { useState } from 'react';
 import { useStore } from '../store';
 import { CHARACTERS, GRADES } from '../data/characters';
 import { GRADE_META, GRADE_META_BY, perCharacterRate, GENESIS } from '../data/config';
-import { devGrant, devGrantMaterials, toggleSetting } from '../engine/game';
+import { devGrant, devGrantAllCards, devGrantMaterials, toggleSetting } from '../engine/game';
+import { devGrantField, devSetLevel, devUnlockBoss } from '../engine/field';
+import { addRelic } from '../engine/relics';
+import { RELICS } from '../data/relics';
+import { ProbabilityPanel } from '../components/ProbabilityPanel';
 import { hashPayload, isDevMode, setDevMode, SAVE_KEY, wipeSave } from '../engine/save';
 import { createInitialState } from '../engine/game';
 import { ProbabilityTable } from '../components/CardTile';
 
 export function SettingsScreen() {
-  const { state, set, status, toast } = useStore();
+  const { state, set, status, toast, openModal } = useStore();
   const [dev, setDev] = useState(isDevMode());
   const [confirmWipe, setConfirmWipe] = useState(false);
   const [tab, setTab] = useState<'general' | 'rates' | 'logs' | 'legal'>('general');
@@ -43,9 +47,31 @@ export function SettingsScreen() {
               </button>
             </div>
             <div className="row">
-              <span className="grow">사운드</span>
-              <button className="btn tiny-btn" onClick={() => set(toggleSetting(state, 'sound', !state.settings.sound))}>
+              <span className="grow">사운드 (Web Audio 효과음)</span>
+              <button className="btn tiny-btn" onClick={() => set(toggleSetting(state, 'sound', !state.settings.sound))} data-testid="toggle-sound">
                 {state.settings.sound ? '켜짐' : '꺼짐'}
+              </button>
+            </div>
+            <div className="row">
+              <span className="grow">화면 진동 (성공 연출)</span>
+              <button className="btn tiny-btn" onClick={() => set(toggleSetting(state, 'vibration', state.settings.vibration === false))} data-testid="toggle-vibration">
+                {state.settings.vibration === false ? '꺼짐' : '켜짐'}
+              </button>
+            </div>
+            <div className="row">
+              <span className="grow">이펙트 품질 (파티클·마법진)</span>
+              <button className="btn tiny-btn" onClick={() => {
+                const cur = state.settings.effects ?? 'high';
+                const next = cur === 'high' ? 'normal' : cur === 'normal' ? 'low' : 'high';
+                set(toggleSetting(state, 'effects', next));
+              }} data-testid="toggle-effects">
+                {state.settings.effects === 'low' ? '낮음' : state.settings.effects === 'normal' ? '보통' : '높음'}
+              </button>
+            </div>
+            <div className="row">
+              <span className="grow">연출 건너뛰기 (합성·태초·각성)</span>
+              <button className="btn tiny-btn" onClick={() => set(toggleSetting(state, 'skipSummonAnim', !state.settings.skipSummonAnim))}>
+                {state.settings.skipSummonAnim ? '켜짐' : '꺼짐'}
               </button>
             </div>
             <div className="rule" />
@@ -65,9 +91,15 @@ export function SettingsScreen() {
               {dev && <span className="tag gold">개발 모드 활성</span>}
             </div>
             {dev && (
-              <div className="rowflex wrap" style={{ gap: 10 }}>
+              <div className="rowflex wrap" style={{ gap: 6 }}>
                 <button className="btn tiny-btn primary" onClick={() => { set(devGrant(state)); toast('테스트 재화 충전 완료'); }} data-testid="dev-grant">재화 충전</button>
                 <button className="btn tiny-btn" onClick={() => { set(devGrantMaterials(state)); toast('UR 중복 재료 지급'); }} data-testid="dev-ur">UR 재료 지급</button>
+                <button className="btn tiny-btn" onClick={() => { set(devGrantAllCards(state)); toast('전 카드 5장씩 지급(테스트)'); }} data-testid="dev-cards">전 카드 지급</button>
+                <button className="btn tiny-btn" onClick={() => { set(devGrantField(state)); toast('제작 재료·골드 지급'); }} data-testid="dev-field">제작 재료 지급</button>
+                <button className="btn tiny-btn" onClick={() => { set(devSetLevel(state, 9)); toast('계정 Lv.9 — 자동전투 잠금 상태'); }} data-testid="dev-lv9">Lv.9</button>
+                <button className="btn tiny-btn" onClick={() => { set(devSetLevel(state, 10)); toast('계정 Lv.10 — 자동전투·자동사냥 해금'); }} data-testid="dev-lv10">Lv.10</button>
+                <button className="btn tiny-btn" onClick={() => { set(devUnlockBoss(state)); toast('필드 보스 출현 조건 충족'); }} data-testid="dev-boss">보스 해금</button>
+                <button className="btn tiny-btn" onClick={() => { let s = state; for (const r of RELICS.filter((x) => x.grade === 'SSR' || x.grade === 'N')) s = addRelic(s, r.id, 1); set(s); toast('테스트 유물 지급(N·SSR)'); }} data-testid="dev-relics">유물 지급</button>
               </div>
             )}
           </div>
@@ -75,27 +107,11 @@ export function SettingsScreen() {
 
         {tab === 'rates' && (
           <div className="stack">
-            <div className="section-label">등급별 확률 (합계 100%)</div>
-            <ProbabilityTable />
-            <div className="hint">
-              LR 태초는 소환 풀에서 제외되어 0%입니다. 신격(UR) 중복 4장의 태초 전용 합성(성공 10%, 15회 연속 실패 후 16번째 확정)으로만 획득합니다.
+            <div className="rowflex" style={{ justifyContent: 'space-between' }}>
+              <span className="section-label">확률 안내 — 실제 코드 값</span>
+              <button className="btn tiny-btn primary" onClick={() => openModal('probability')} data-testid="open-probability">전체 화면으로</button>
             </div>
-            <div className="section-label">캐릭터별 확률</div>
-            <div className="scroll-y" style={{ maxHeight: 420 }}>
-              <table className="tbl">
-                <thead><tr><th>등급</th><th>캐릭터</th><th>확률</th><th>획득 방법</th></tr></thead>
-                <tbody>
-                  {CHARACTERS.map((c) => (
-                    <tr key={c.id}>
-                      <td style={{ color: GRADE_META_BY[c.grade].color }}>{c.grade}</td>
-                      <td>{c.name}</td>
-                      <td className="num">{c.grade === 'LR' ? '0%' : `${perCharacterRate(c.grade).toFixed(3)}%`}</td>
-                      <td className="tiny muted">{c.grade === 'LR' ? '태초 전용 합성 전용' : '소환 · 승급 합성'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ProbabilityPanel compact />
           </div>
         )}
 
@@ -118,8 +134,8 @@ export function SettingsScreen() {
             <div className="scroll-y" style={{ maxHeight: 220 }}>
               {state.logs.fusions.filter((f) => f.kind === 'genesis').slice(0, 40).map((f) => (
                 <div className="row" key={f.id} style={{ fontSize: 15 }}>
-                  <span className="muted num" style={{ width: 190 }}>{new Date(f.at).toLocaleString('ko-KR', { hour12: false })}</span>
-                  <span className={f.success ? 'gold' : 'muted'} style={{ width: 190 }}>{f.success ? '성공 (아르케온)' : f.guaranteed ? '확정 실패' : '실패'}</span>
+                  <span className="muted num" style={{ minWidth: 120 }}>{new Date(f.at).toLocaleString('ko-KR', { hour12: false })}</span>
+                  <span className={f.success ? 'gold' : 'muted'} style={{ minWidth: 120 }}>{f.success ? '성공 (아르케온)' : f.guaranteed ? '확정 실패' : '실패'}</span>
                   <span className="tiny muted">반환 {f.returnedIds.length}장 · 재료 {f.materialIds.length}장</span>
                 </div>
               ))}
@@ -130,7 +146,7 @@ export function SettingsScreen() {
             <div className="scroll-y" style={{ maxHeight: 200 }}>
               {state.logs.fusions.slice(0, 30).map((f) => (
                 <div className="row" key={f.id} style={{ fontSize: 15 }}>
-                  <span className="muted num" style={{ width: 190 }}>{new Date(f.at).toLocaleString('ko-KR', { hour12: false })}</span>
+                  <span className="muted num" style={{ minWidth: 120 }}>{new Date(f.at).toLocaleString('ko-KR', { hour12: false })}</span>
                   <span style={{ width: 120 }}>{f.fromGrade}→{f.toGrade}</span>
                   <span className={f.success ? 'gold' : 'muted'}>{f.success ? '성공' : '실패'}</span>
                 </div>
@@ -194,12 +210,12 @@ export function SettingsScreen() {
         <div className="row"><span className="grow">단위 테스트</span><span className="ok">npm test</span></div>
         <div className="row"><span className="grow">E2E (20:9·19.5:9·16:9·4:3)</span><span className="ok">tests/e2e</span></div>
         <div className="row"><span className="grow">PWA</span><span className="ok">manifest + service worker</span></div>
-        <div className="tiny muted">가로모드 전용입니다. 세로로 돌리면 화면이 작게 보일 수 있습니다.</div>
+        <div className="tiny muted">V6.4 반응형 레이아웃 — 세로 화면에서도 플레이할 수 있으며, 가로·전체화면을 권장합니다.</div>
       </div>
 
       {confirmWipe && (
         <div className="overlay">
-          <div className="dialog" style={{ width: 820 }}>
+          <div className="dialog" style={{ width: 'min(820px, 94dvw)' }}>
             <h2>기록을 초기화할까요?</h2>
             <div className="small">보유 카드·재화·천장·컬렉션 기록이 모두 사라집니다. 이 동작은 되돌릴 수 없습니다.</div>
             <div className="dialog-actions">

@@ -12,7 +12,8 @@
   전투형 : N5 R5 SR6 SSR6 UR7 LR8
   컬렉션형: 등급 무관 5
 """
-import json, os, re
+import json
+import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'myth-origin-v4', 'data', 'characters_50.json')
@@ -43,6 +44,13 @@ ART = {
     '솔라디스': 'art/ur_solaris.webp',
     '아르케온': 'art/lr_archeon.webp',
 }
+# 43종 일러스트 매핑(tools/art_manifest.json)이 있으면 함께 사용한다.
+_manifest = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art_manifest.json')
+if os.path.exists(_manifest):
+    with open(_manifest, encoding='utf-8') as f:
+        for entry in json.load(f):
+            if entry.get('name') and entry.get('file'):
+                ART[entry['name']] = entry['file']
 
 
 def position(c):

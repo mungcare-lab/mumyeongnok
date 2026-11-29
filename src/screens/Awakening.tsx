@@ -5,6 +5,8 @@ import { AWAKEN_STAT_PCT, AWAKEN_STEPS, ESSENCE_AWAKEN_COST, ESSENCE_GRADES, GRA
 import { createRandom, randomSeed } from '../engine/rng';
 import { availableDupes, awaken, awakeStep } from '../engine/game';
 import { CardArt } from '../components/CardArt';
+import { MagicCircle, ParticleField, StarPips } from '../components/RitualFX';
+import { playAwakenResult, vibrate } from '../effects/audio';
 
 export function AwakeningScreen() {
   const { state, detailId, set, toast, go } = useStore();
@@ -18,7 +20,11 @@ export function AwakeningScreen() {
   const stack = selected ? state.cards[String(selected)] : undefined;
   const info = selected ? awakeStep(state, selected) : null;
   const [pulse, setPulse] = useState<'idle' | 'ok' | 'fail'>('idle');
+  const [fx, setFx] = useState<{ success: boolean; stars: number; before: number; consumed: number; usedEssence: boolean; name: string; grade: string } | null>(null);
   const timer = useRef<number | null>(null);
+  const soundOn = !!state.settings.sound;
+  const vibrationOn = state.settings.vibration !== false;
+  const fxQuality = state.settings.effects ?? (state.settings.quality === 'low' ? 'low' : 'high');
 
   const run = () => {
     if (!selected) return;
@@ -31,7 +37,9 @@ export function AwakeningScreen() {
     setPulse(r.data.success ? 'ok' : 'fail');
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setPulse('idle'), 1500);
-    toast(r.data.success ? `각성 성공 — ${r.data.stars}성` : '각성 실패 — 재료 1장만 소멸했습니다.', !r.data.success);
+    setFx({ success: r.data.success, stars: r.data.stars, before: stack?.stars ?? 0, consumed: r.data.consumed, usedEssence: r.data.usedEssence, name: ch?.name ?? '', grade: ch?.grade ?? 'N' });
+    playAwakenResult(r.data.success, r.data.stars, soundOn);
+    if (r.data.success) vibrate(vibrationOn, 30);
   };
 
   return (
@@ -152,6 +160,33 @@ export function AwakeningScreen() {
           </>
         )}
       </div>
+
+      {fx && (
+        <div className="overlay gradient" onClick={() => setFx(null)}>
+          <div className="dialog" style={{ width: 'min(720px, 94dvw)', alignItems: 'center', textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
+            <h2>{fx.success ? '각성 성공' : '각성 실패'}</h2>
+            <div className="ritual-stage" style={{ width: '100%', minHeight: 'clamp(110px,26vh,240px)' }} data-testid="awaken-fx">
+              <ParticleField color={fx.success ? '#f0cf7d' : '#8a8f8b'} quality={fxQuality} active={fx.success} seed={fx.stars + 11} />
+              <MagicCircle grade={fx.success ? 'SSR' : 'N'} state={fx.success ? 'burst' : 'cracked'} size={170} />
+              <div style={{ position: 'absolute', bottom: 8, left: 8, right: 8 }}>
+                <StarPips stars={fx.stars} />
+                <div className="ritual-title" style={{ fontSize: 'var(--fs-lg)' }}>
+                  {fx.success ? `${fx.name} ${fx.before}성 → ${fx.stars}성` : `${fx.name} — 재료 ${fx.usedEssence ? '정수 1' : '1장'}만 소멸`}
+                </div>
+              </div>
+            </div>
+            <div className="rowflex wrap" style={{ gap: 6, justifyContent: 'center' }}>
+              {fx.success && <span className="tag gold">능력치 +{AWAKEN_STAT_PCT[fx.stars]}%</span>}
+              {fx.success && <span className="tag">스킬 강화 · {fx.stars}성 효과 적용</span>}
+              {!fx.success && <span className="tag">최초 1장 유지 · 나머지 반환</span>}
+              {fx.usedEssence && <span className="tag red">각성의 정수 사용</span>}
+            </div>
+            <div className="dialog-actions" style={{ justifyContent: 'center' }}>
+              <button className="btn primary" onClick={() => setFx(null)} data-testid="awaken-close">확인</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

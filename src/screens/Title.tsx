@@ -1,43 +1,61 @@
-import { useStore } from '../store';
-import { CHARACTERS, CHARACTER_BY_ID } from '../data/characters';
+import { useStore, requestGameFullscreen } from '../store';
+import { CHARACTER_BY_ID } from '../data/characters';
 
 export function TitleScreen() {
-  const { state, go, apply } = useStore();
-  const hasSave = Object.keys(state.cards).length > 0 || state.counters.summons > 0;
+  const { state, go, openModal, toggleFullscreen, fullscreen } = useStore();
+  const hasSave = Object.keys(state.cards).length > 0 || state.counters.summons > 0
+    || (state.fieldProgress?.hunts && Object.keys(state.fieldProgress.hunts).length > 0);
   const featured = CHARACTER_BY_ID[50];
+
+  const enter = async () => {
+    await requestGameFullscreen();
+    go('lobby');
+  };
 
   return (
     <div className="title-screen">
       <div className="title-bg" aria-hidden="true" />
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2 }}>
-        <div className="wordmark" aria-label="무명록">
-          <div className="wordmark-main">무명록</div>
-          <div className="wordmark-rule"><i /><span>無名錄</span><i /></div>
-          <div className="wordmark-sub">MUMYEONGNOK · 잊힌 이름을 잇는 기록</div>
-        </div>
-        <div style={{ marginTop: 18, fontSize: 20, letterSpacing: '0.42em', color: '#c9bfa9' }}>
-          잊힌 이름을 잇는 기록
-        </div>
-        <div className="title-actions">
-          <button className="btn primary wide" onClick={() => go('lobby')}>
-            {hasSave ? '이어하기' : '기록 시작하기'}
-          </button>
-          <button className="btn ghost wide" onClick={() => go('summon')}>
-            카드 소환
-          </button>
-          <button className="btn ghost wide" onClick={() => go('settings')}>
-            확률 · 게임 이용 안내
-          </button>
-        </div>
-        <div className="tiny muted" style={{ marginTop: 26, textAlign: 'center', lineHeight: 1.7 }}>
-          태초(LR) {featured.name}은 어떤 소환에서도 나오지 않습니다 · 신격 중복 4장의 봉합 의식으로만 획득
-          <br />
-          V6.0 웹/PWA 프로토타입 · 확률형 아이템 확률 공개(게임산업법 제33조②)
-        </div>
+      <button className="icon-btn title-fullscreen" onClick={() => void toggleFullscreen()} aria-label="전체화면" title="전체화면" data-testid="title-fullscreen">
+        {fullscreen ? '⤡' : '⛶'}
+      </button>
+
+      <div className="wordmark" aria-label="무명록">
+        <div className="wordmark-main">무명록</div>
+        <div className="wordmark-rule"><i /><span>無名錄</span><i /></div>
+        <div className="wordmark-sub">MUMYEONGNOK · 잊힌 이름을 잇는 기록</div>
       </div>
-      <div style={{ position: 'absolute', right: 40, bottom: 30, fontSize: 14, color: '#8fa295' }}>
-        v6.0.1 · {CHARACTERS.length}종 · 빌드 {new Date(__BUILD_TIME__).toISOString().slice(0, 10)}
+      <div className="title-tagline">잊힌 이름을 잇는 기록</div>
+
+      <div className="title-actions">
+        <button className="btn primary wide" onClick={() => void enter()} data-testid="title-start">
+          {hasSave ? '이어하기' : '게스트로 시작'}
+        </button>
+        <button className="btn wide" onClick={() => openModal('login')} data-testid="title-login">
+          로그인 · 회원가입
+        </button>
+        <button className="btn ghost wide" onClick={() => go('settings')} data-testid="title-settings">
+          게임 설정
+        </button>
       </div>
+
+      <div className="title-links">
+        <button className="title-link" onClick={() => openModal('terms')}>이용약관</button>
+        <button className="title-link" onClick={() => openModal('privacy')}>개인정보처리방침</button>
+        <button className="title-link" onClick={() => openModal('notice')}>공지사항</button>
+        <button className="title-link" onClick={() => openModal('probability')}>확률 안내</button>
+      </div>
+
+      <div className="title-meta">
+        태초(LR) {featured.name}은 어떤 소환에서도 나오지 않습니다 · UR 중복 4장의 봉합 의식으로만 획득
+        <br />
+        V6.4 웹/PWA 프로토타입 · 확률형 아이템 확률 공개(게임산업법 제33조②) · 게스트 기록은 이 기기에 저장
+      </div>
+      <div style={{ position: 'absolute', right: 'calc(8px + var(--safe-r))', bottom: 'calc(8px + var(--safe-b))', fontSize: 10, color: '#8fa295', zIndex: 2 }}>
+        v6.4 · {new Date(__BUILD_TIME__).toISOString().slice(0, 10)}
+      </div>
+      <button className="btn tiny-btn ghost" style={{ position: 'absolute', left: 'calc(8px + var(--safe-l))', bottom: 'calc(8px + var(--safe-b))', zIndex: 2 }} onClick={() => openModal('notice')}>
+        공지
+      </button>
     </div>
   );
 }
