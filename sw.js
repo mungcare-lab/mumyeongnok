@@ -1,5 +1,5 @@
 /* 무명록 V6.0 — 오프라인 캐시 서비스 워커 (앱 셸 + 아트) */
-const CACHE = 'mumyeongnok-v6-9';
+const CACHE = 'mumyeongnok-v7-0';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
