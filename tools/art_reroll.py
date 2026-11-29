@@ -11,6 +11,7 @@ CUSTOM = {
  "An immense regal dragon fills the frame from a low angle: a four-legged sky dragon with a very long serpentine neck, a crowned horned reptilian head with a crown-like crest of swept horns, pale ivory and storm-grey scales, enormous membrane wings spread wide behind it, a long tail curling around the broken stone throne, luminous pale patterns along the wing bones, cold glowing eyes, no human features at all, pure dragon. It stands on a broken cloud-carved stone throne high above an endless sea of clouds, layered papercut cloud banks rolling below, a pale sun disc far behind its wings. Pale ivory, storm grey and soft cold white, majestic restrained light, overwhelming scale, the clouds small beneath it."),
 }
 for cid, body in CUSTOM.items():
+    if cid != 'ur_zerathion': continue
     p = f"{STYLE} {body} One single creature only, no text, no letters, no watermark, no frame, no border."
     for attempt in range(4):
         t=time.time()

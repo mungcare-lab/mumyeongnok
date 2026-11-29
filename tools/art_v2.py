@@ -263,14 +263,16 @@ def pack(cids):
         else:
             nh = int(w / ta); top = int((h - nh) * 0.10); im = im.crop((0, top, w, top + nh))
         im = im.resize((TW, TH), Image.LANCZOS)
-        im = ImageEnhance.Contrast(im).enhance(1.05)
+        extra = {'ur_zerathion': 1.10, 'n_gardion': 1.04, 'ur_kaiveron': 1.08}.get(cid, 1.0)
+        im = ImageEnhance.Contrast(im).enhance(1.05 * extra)
         im = ImageEnhance.Color(im).enhance(1.04)
         dst = os.path.join(OUT, f'{cid}.webp')
+        cap = 132 if cid.split('_')[0] in ('ur', 'lr') else 96
         q = 80
         while True:
             im.save(dst, 'WEBP', quality=q, method=6)
             kb = os.path.getsize(dst) / 1024
-            if kb <= 108 or q <= 62:
+            if kb <= cap or q <= 58:
                 break
             q -= 4
         print(f'{cid}: {kb:.0f}KB q{q}', flush=True)

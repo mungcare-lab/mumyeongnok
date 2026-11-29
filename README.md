@@ -109,14 +109,3 @@ node tools/gen_art_manifest.mjs
 4. 스토리·던전·퀘스트·상점·업적, 음악, 서버·결제·계정 연동 미구현.
 5. 자동사냥은 화면이 켜진 동안만 동작하며 오프라인 보상은 없다.
 6. iOS·Android 실기기 검증은 하지 않았고 Chromium 뷰포트로만 확인했다.
-
-## 배포 (무료 테스트 주소)
-
-- 라이브: <https://mungcare-lab.github.io/mumyeongnok/> (저장소 `mungcare-lab/mumyeongnok`, Pages 소스 `gh-pages` 브랜치 `/`)
-- `vite.config.ts`의 `base`는 이 배포본에서 `'/mumyeongnok/'`이다(로컬 `work/mumyeongnok`은 `'./'`).
-- 갱신 방법:
-  ```bash
-  npm run build
-  # dist/ 내용을 gh-pages 브랜치 루트로 커밋·푸시 (.nojekyll 포함)
-  ```
-- 서비스 워커 캐시 이름(`public/sw.js`의 `CACHE`)을 새 빌드마다 올려야 방문자에게 새 버전이 즉시 보인다.
