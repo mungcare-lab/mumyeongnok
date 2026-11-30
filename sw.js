@@ -1,5 +1,5 @@
-/* 무명록 V7.2 #26199/#26227/#26268/#26335 — 오프라인 캐시 서비스 워커 (앱 셸 + 아트 + 보행 아틀라스) */
-const CACHE = 'mumyeongnok-v7-2-26872';
+/* 무명록 V7.2 #28095 — 오프라인 캐시 서비스 워커 (앱 셸 + 아트 + 보행 아틀라스) */
+const CACHE = 'mumyeongnok-v7-2-28095';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
